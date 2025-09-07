@@ -44,11 +44,13 @@ export class AuthService {
    * Validar credenciales de usuario (para LocalStrategy)
    */
   async validateUser(email: string, password: string) {
-    this.logger.log(`validar usuario con nombre: ${email}`);
+    this.logger.log(`validar usuario con mmmmm: ${password}`);
     const user = await this.prisma.user.findUnique({ where: { email } });
     if (!user) return null;
-
+      this.logger.log(`validar usuario con nombre: ${JSON.stringify(user, null, 2)}`);
+      
     const isPasswordValid = await bcrypt.compare(password, user.password);
+    this.logger.log("check point 002");
     if (!isPasswordValid) return null;
 
     // Retornar sin password

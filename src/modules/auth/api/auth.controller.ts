@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards, Request, Get } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards, Request, Get, Logger } from '@nestjs/common';
 import { AuthService } from '../auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { JwtAuthGuard } from '../infra/guards/jwt-auth.guard';
@@ -9,6 +9,9 @@ import { LoginDto } from './dto/login.dto';
 @ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
+
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(private readonly authService: AuthService) {}
 
   /**
@@ -32,9 +35,11 @@ export class AuthController {
   @ApiBody({ type: LoginDto })
   @ApiResponse({ status: 200, description: 'Login ok (JWT devuelto)' })
   @ApiResponse({ status: 401, description: 'Credenciales inválidas' })
-  async login(@Request() req) {
-    return this.authService.login(req.user);
+  
+   async login(@Body() dto: LoginDto) {
+    return this.authService.login(dto);
   }
+
 
   /**
    * Endpoint protegido con JWT
