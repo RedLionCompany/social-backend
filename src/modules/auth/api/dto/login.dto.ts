@@ -2,12 +2,12 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export class LoginDto {
-  @IsEmail()
+  //@IsEmail()
   @ApiProperty({ example: 'user@mail.com' })
   email: string;
 
   @ApiProperty({ example: '123456' })
-  @IsString()
-  @MinLength(6)
+  //@IsString()
+//  @MinLength(6)
   password: string;
 }
