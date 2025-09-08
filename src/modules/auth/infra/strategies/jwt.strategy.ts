@@ -11,9 +11,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       secretOrKey: process.env.JWT_SECRET || 'dev_secret',
     });
   }
-
+  
   async validate(payload: any) {
-    // lo que devuelvas queda en req.user
-    return { userId: payload.sub, email: payload.email, roles: payload.roles ?? [] };
+    return { sub: payload.sub, email: payload.email, roles: payload.roles ?? [] };
   }
 }
